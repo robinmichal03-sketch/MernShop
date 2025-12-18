@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <rect width="100%" height="100%" fill="#f8f9fa"/>
+  <g fill="#3b82f6">
+    <path d="M60 40 L110 40 L140 80 L260 80 L290 40 L340 40 L300 90 L260 90 L220 120 L180 90 L140 90 Z"/>
+  </g>
+  <text x="200" y="200" font-family="Arial" font-size="28" fill="#374151" text-anchor="middle">Sample Shirt</text>
+</svg>
