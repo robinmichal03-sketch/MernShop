@@ -1,0 +1,39 @@
+body {
+font-family: Arial, sans-serif;
+background: #f5f5f5;
+}
+
+
+.container {
+max-width: 900px;
+margin: auto;
+}
+
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+gap: 1rem;
+}
+
+
+.card {
+background: white;
+padding: 1rem;
+border-radius: 8px;
+}
+
+button {
+background: black;
+color: white;
+padding: 0.5rem;
+border: none;
+cursor: pointer;
+}
+
+
+.cart {
+background: white;
+padding: 1rem;
+margin-bottom: 1rem;
+}
