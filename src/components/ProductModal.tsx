@@ -1,0 +1,105 @@
+import React, { useState } from "react";
+
+type Props = {
+  product: any;
+  onClose: () => void;
+  onAdd: (product: any, qty: number) => void;
+};
+
+export default function ProductModal({ product, onClose, onAdd }: Props) {
+  const DEFAULT_STOCK = 10;
+  const stock = product?.countInStock ?? product?.stock ?? DEFAULT_STOCK;
+  const isStockProvided = (product && (product.countInStock !== undefined || product.stock !== undefined));
+  const [qty, setQty] = useState<number>(stock > 0 ? 1 : 0);
+  const FILLER_DESC = "This product features quality materials and reliable construction.";
+  const rawDesc = product?.description ?? product?.shortDescription ?? "";
+  const description = rawDesc && rawDesc.length >= 50
+    ? rawDesc
+    : (rawDesc ? `${rawDesc} ${FILLER_DESC}` :`${FILLER_DESC}`);
+
+  const handleAdd = () => {
+    if (qty < 1) return;
+    onAdd(product, qty);
+    onClose();
+  };
+
+  const overlayStyle: React.CSSProperties = {
+    position: "fixed",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    background: "rgba(0,0,0,0.5)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: 9999,
+  };
+
+  const modalStyle: React.CSSProperties = {
+    background: "#fff",
+    borderRadius: 8,
+    width: 520,
+    maxWidth: "95%",
+    padding: 20,
+    boxShadow: "0 8px 30px rgba(0,0,0,0.2)",
+  };
+
+  const imgStyle: React.CSSProperties = {
+    width: 180,
+    height: 180,
+    objectFit: "cover",
+    borderRadius: 6,
+    marginRight: 16,
+  };
+
+  return (
+    <div style={overlayStyle} onClick={onClose}>
+      <div style={modalStyle} onClick={(e) => e.stopPropagation()}>
+        <div style={{ display: "flex", gap: 12 }}>
+          <img src={product.image} alt={product.name} style={imgStyle} />
+          <div style={{ flex: 1 }}>
+            <h2 style={{ margin: "0 0 8px" }}>{product.name}</h2>
+            <p style={{ margin: "0 0 8px", fontWeight: 600 }}>${product.price}</p>
+            <p style={{ margin: "0 0 8px", color: "#444" }}>
+              {description}
+            </p>
+            <p style={{ margin: "0 0 12px" }}>
+              <strong>Stock:</strong> {stock > 0 ? `${stock} available` : `Out of stock (0 available)`}
+              {!isStockProvided && (
+                <span style={{ marginLeft: 8, fontStyle: "italic", color: "#666" }}/>
+              )}
+            </p>
+
+            <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                Quantity:
+                <input
+                  type="number"
+                  min={1}
+                  max={stock}
+                  value={qty}
+                  onChange={(e) => setQty(Math.max(1, Math.min(stock, Number(e.target.value) || 1)))}
+                  style={{ width: 72, padding: 6 }}
+                  disabled={stock <= 0}
+                />
+              </label>
+
+              <button
+                onClick={handleAdd}
+                disabled={stock <= 0}
+                style={{ padding: "8px 12px", cursor: stock > 0 ? "pointer" : "not-allowed" }}
+              >
+                Add to Cart
+              </button>
+
+              <button onClick={onClose} style={{ marginLeft: "auto", padding: "6px 10px" }}>
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
