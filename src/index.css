@@ -23,6 +23,14 @@ padding: 1rem;
 border-radius: 8px;
 }
 
+.product-img {
+	width: 100%;
+	height: 160px;
+	object-fit: cover;
+	border-radius: 6px;
+	margin-bottom: 0.75rem;
+}
+
 button {
 background: black;
 color: white;
