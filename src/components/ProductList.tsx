@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProducts, decrementStock } from "../features/products/productSlice";
+import { decrementStock } from "../features/products/productSlice";
 import { addToCart } from "../features/cart/cartSlice";
 import ProductModal from "./ProductModal";
 import type { RootState } from "../app/store";
@@ -22,10 +22,7 @@ export default function ProductList() {
         { _id: 'ex3', name: 'Sample Hat', price: 19.99, image: hatImg2 },
     ];
 
-    const displayedProducts = (products && products.length > 0) ? products : exampleProducts;
-    useEffect(() => {
-        dispatch(fetchProducts());
-    }, [dispatch]);
+  const displayedProducts = products && products.length > 0 ? products : exampleProducts;
 
     const handleOpen = (p: any) => setSelectedProduct(p);
     const handleClose = () => setSelectedProduct(null);

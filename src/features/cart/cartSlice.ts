@@ -21,8 +21,21 @@ const cartSlice = createSlice({
                 state.push(payload);
             }
         },
+        setQty: (
+            state,
+            action: PayloadAction<{ id: string; qty: number }>
+        ) => {
+            const item = state.find((i) => i._id === action.payload.id);
+            if (item) item.qty = action.payload.qty;
+        },
+        removeFromCart: (
+            state,
+            action: PayloadAction<{ id: string }>
+        ) => {
+            return state.filter(i => i._id !== action.payload.id);
+        },
     },
 });
 
-export const { addToCart } = cartSlice.actions;
+export const { addToCart, removeFromCart, setQty } = cartSlice.actions;
 export default cartSlice.reducer;
