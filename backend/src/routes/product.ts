@@ -87,7 +87,11 @@ import Product from "../models/Product";
 const router = Router();
 
 router.get("/", async (_req, res) => {
+  console.log("------------");
+  
   const products = await Product.find();
+  console.log(products,"ppppp");
+  
   res.json(products);
 });
 
