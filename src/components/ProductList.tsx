@@ -9,7 +9,7 @@ import shoesImg from "../assets/download (1).jfif";
 import hatImg from "../assets/download (2).jfif";
 import hatImg1 from "../assets/download (3).jfif";
 import hatImg2 from "../assets/download (4).jfif";
-
+import "./ProductList.css";
 export default function ProductList() {
     const dispatch = useDispatch<any>();
     const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
@@ -51,3 +51,47 @@ export default function ProductList() {
         </>
     )
 }
+
+// import { useEffect, useState } from "react";
+// import { useDispatch, useSelector } from "react-redux";
+// import { fetchProducts } from "../features/products/productSlice";
+// import type{ RootState, AppDispatch } from "../app/store";
+// import ProductModal from "./ProductModal";
+
+// const ProductList = () => {
+//   const dispatch = useDispatch<AppDispatch>();
+//   const products = useSelector((s: RootState) => s.products.items);
+//   const [selectedId, setSelectedId] = useState<string | null>(null);
+
+//   useEffect(() => {
+//     dispatch(fetchProducts());
+//   }, []);
+
+//   const selected = products.find(p => p._id === selectedId) || null;
+
+//   return (
+//     <>
+//       <div className="grid">
+//         {products.map(p => (
+//           <div
+//             key={p._id}
+//             className="card"
+//             onClick={() => setSelectedId(p._id)}
+//           >
+//             <h3>{p.name}</h3>
+//             <p>Stock: {p.stock}</p>
+//           </div>
+//         ))}
+//       </div>
+
+//       {selected && (
+//         <ProductModal
+//           product={selected}
+//           onClose={() => setSelectedId(null)}
+//         />
+//       )}
+//     </>
+//   );
+// };
+
+// export default ProductList;

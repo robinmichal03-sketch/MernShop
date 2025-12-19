@@ -70,3 +70,24 @@ export default function Cart() {
     </div>
   );
 }
+
+
+// import { useSelector } from "react-redux";
+// import type { RootState } from "../app/store";
+
+// const Cart = () => {
+//   const items = useSelector((s: RootState) => s.cart.items);
+
+//   return (
+//     <div>
+//       <h3>Cart</h3>
+//       {items.map((i, idx) => (
+//         <p key={idx}>
+//           {i.productId} × {i.quantity}
+//         </p>
+//       ))}
+//     </div>
+//   );
+// };
+
+// export default Cart;

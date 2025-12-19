@@ -1,6 +1,10 @@
+// export interface CartItem {
+//   _id: string;
+//   name: string;
+//   price: number;
+//   qty: number;
+// }
 export interface CartItem {
-  _id: string;
-  name: string;
-  price: number;
-  qty: number;
+  productId: string;
+  quantity: number;
 }

@@ -107,3 +107,61 @@ const productSlice = createSlice({
 
 export const { decrementStock, incrementStock } = productSlice.actions;
 export default productSlice.reducer;
+
+// import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+// import type { Product } from "../../types/product";
+
+// interface ProductState {
+//   items: Product[];
+// }
+
+// const initialState: ProductState = {
+//   items: []
+// };
+
+// export const fetchProducts = createAsyncThunk<Product[]>(
+//   "products/fetch",
+//   async () => {
+//     const res = await fetch("http://localhost:5000/api/products");
+//     return res.json();
+//   }
+// );
+
+// export const addToCart = createAsyncThunk<
+//   { productId: string; updatedStock: number },
+//   { productId: string; quantity: number }
+// >("cart/add", async ({ productId, quantity }) => {
+//   const res = await fetch("http://localhost:5000/api/cart/add", {
+//     method: "POST",
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({ productId, quantity })
+//   });
+
+//   if (!res.ok) {
+//     throw new Error((await res.json()).message);
+//   }
+
+//   return res.json();
+// });
+
+// const productSlice = createSlice({
+//   name: "products",
+//   initialState,
+//   reducers: {},
+//   extraReducers: (builder) => {
+//     builder.addCase(fetchProducts.fulfilled, (state, action) => {
+//       state.items = action.payload;
+//     });
+
+//     builder.addCase(addToCart.fulfilled, (state, action) => {
+//       const product = state.items.find(
+//         (p) => p._id === action.payload.productId
+//       );
+//       if (product) {
+//         product.stock = action.payload.updatedStock;
+//       }
+//     });
+//   }
+// });
+
+// export default productSlice.reducer;

@@ -40,3 +40,63 @@
 .read-the-docs {
   color: #888;
 }
+
+@media (min-width: 1024px) {
+  .card {
+    max-width: 450px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  .card {
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .card {
+    max-width: 750px;
+  }
+}
+
+@media (min-width: 1792px) {
+  .card {
+    max-width: 900px;
+  }
+}
+@media (min-width: 1920px) {
+  .card {
+    max-width: 1050px;
+  }
+}
+@media (min-width: 2048px) {          
+ .card {
+    max-width: 1200px;
+  }
+}
+@media (min-width: 2176px) {
+  .card {
+    max-width: 1350px;
+  }
+}
+@media (min-width: 2304px) {
+  .card {
+    max-width: 1500px;
+  }
+}
+@media (min-width: 2432px) {
+  .card {
+    max-width: 1650px;
+  }
+}
+@media (min-width: 2560px) {
+  .card {
+    max-width: 1800px;
+  }
+}
+@media (min-width: 2688px) {
+  .card {
+    max-width: 1950px;
+  }
+}
