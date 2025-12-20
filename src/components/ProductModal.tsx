@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { addToCart } from "../features/products/productSlice";
+import { useDispatch } from "react-redux";
 import "./ProductModal.css";
 type Props = {
   product: any;
@@ -6,21 +8,38 @@ type Props = {
   onAdd: (product: any, qty: number) => void;
 };
 
-export default function ProductModal({ product, onClose, onAdd }: Props) {
-  const DEFAULT_STOCK = 10;
-  const stock = product?.countInStock ?? product?.stock ?? DEFAULT_STOCK;
+export default function ProductModal({ product, onClose }: Props) {
+  const dispatch = useDispatch<any>();
+  const originalStock = product?.countInStock ?? product?.stock;
   const isStockProvided = (product && (product.countInStock !== undefined || product.stock !== undefined));
-  const [qty, setQty] = useState<number>(stock > 0 ? 1 : 0);
+  const [qty, setQty] = useState<number>(originalStock > 0 ? 1 : 0);
+  const previewStock = Math.max(originalStock - qty, 0);
+
   const FILLER_DESC = "This product features quality materials and reliable construction.";
   const rawDesc = product?.description ?? product?.shortDescription ?? "";
   const description = rawDesc && rawDesc.length >= 50
     ? rawDesc
-    : (rawDesc ? `${rawDesc} ${FILLER_DESC}` :`${FILLER_DESC}`);
+    : (rawDesc ? `${rawDesc} ${FILLER_DESC}` : `${FILLER_DESC}`);
 
-  const handleAdd = () => {
+  const handleQtyChange = (value: number) => {
+    const safeQty = Math.max(1, Math.min(originalStock, value));
+    setQty(safeQty);
+  };
+  const handleAdd = async () => {
     if (qty < 1) return;
-    onAdd(product, qty);
-    onClose();
+
+    try {
+      await dispatch(
+        addToCart({
+          productId: product._id,
+          quantity: qty
+        })
+      ).unwrap();
+
+      onClose();
+    } catch (err: any) {
+      alert(err.message);
+    }
   };
 
   const overlayStyle: React.CSSProperties = {
@@ -65,9 +84,9 @@ export default function ProductModal({ product, onClose, onAdd }: Props) {
               {description}
             </p>
             <p style={{ margin: "0 0 12px" }}>
-              <strong>Stock:</strong> {stock > 0 ? `${stock} available` : `Out of stock (0 available)`}
+              <strong>Stock:</strong> {previewStock > 0 ? `${previewStock} available` : `Out of stock (0 available)`}
               {!isStockProvided && (
-                <span style={{ marginLeft: 8, fontStyle: "italic", color: "#666" }}/>
+                <span style={{ marginLeft: 8, fontStyle: "italic", color: "#666" }} />
               )}
             </p>
 
@@ -77,18 +96,18 @@ export default function ProductModal({ product, onClose, onAdd }: Props) {
                 <input
                   type="number"
                   min={1}
-                  max={stock}
+                  max={originalStock}
                   value={qty}
-                  onChange={(e) => setQty(Math.max(1, Math.min(stock, Number(e.target.value) || 1)))}
+                  onChange={(e) => handleQtyChange(Number(e.target.value))}
                   style={{ width: 72, padding: 6 }}
-                  disabled={stock <= 0}
+                  disabled={originalStock <= 0}
                 />
               </label>
 
               <button
                 onClick={handleAdd}
-                disabled={stock <= 0}
-                style={{ padding: "8px 12px", cursor: stock > 0 ? "pointer" : "not-allowed" }}
+                disabled={previewStock <= 0}
+                style={{ padding: "8px 12px", cursor: previewStock > 0 ? "pointer" : "not-allowed" }}
               >
                 Add to Cart
               </button>
@@ -104,3 +123,67 @@ export default function ProductModal({ product, onClose, onAdd }: Props) {
   );
 }
 
+
+
+// import { useState } from "react";
+// import type { Product } from "../types/product";
+// import { useDispatch } from "react-redux";
+// import type { AppDispatch } from "../app/store";
+// import { addToCart } from "../features/products/productSlice";
+
+// interface Props {
+//   product: Product;
+//   onClose: () => void;
+// }
+
+// const ProductModal = ({ product, onClose }: Props) => {
+//   const dispatch = useDispatch<AppDispatch>();
+//   const [quantity, setQuantity] = useState(1);
+
+//   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+//     const value = Math.max(
+//       1,
+//       Math.min(product.stock, Number(e.target.value))
+//     );
+//     setQuantity(value);
+//   };
+
+//   const handleAdd = async () => {
+//     try {
+//       await dispatch(
+//         addToCart({ productId: product._id, quantity })
+//       ).unwrap();
+//       onClose();
+//     } catch (err: any) {
+//       alert(err.message);
+//     }
+//   };
+
+//   return (
+//     <div className="modal">
+//       <h2>{product.name}</h2>
+//       <p>Available: {product.stock}</p>
+
+//       <input
+//         type="number"
+//         min={1}
+//         max={product.stock}
+//         value={quantity}
+//         onChange={handleChange}
+//       />
+
+//       <p>Remaining: {product.stock - quantity}</p>
+
+//       <button
+//         disabled={quantity > product.stock}
+//         onClick={handleAdd}
+//       >
+//         Add to Cart
+//       </button>
+
+//       <button onClick={onClose}>Close</button>
+//     </div>
+//   );
+// };
+
+// export default ProductModal;
