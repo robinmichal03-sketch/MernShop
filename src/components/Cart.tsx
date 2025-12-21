@@ -4,10 +4,13 @@ import { useState } from "react";
 import type { RootState } from "../app/store";
 import { setQty, removeFromCart } from "../features/cart/cartSlice";
 import { reserveStock, releaseStock, fetchProducts } from "../features/products/productSlice";
+import "./Cart.css";
 
 export default function Cart() {
   const dispatch = useDispatch<any>();
   const cart = useSelector((state: RootState) => state.cart as any[]);
+  console.log(cart,"cart");
+  
   const [cartErrors, setCartErrors] = useState<Record<string, string>>({});
 
   const totalQuantity = cart.reduce((s, it) => s + (it.qty || 0), 0);
@@ -46,28 +49,67 @@ export default function Cart() {
     }
   };
 
+  // return (
+  //   <div className="cart">
+  //     <h2>Cart ({totalQuantity})</h2>
+  //     {cart.length === 0 && <p>Your cart is empty.</p>}
+  //     {cart.map((item) => (
+  //       <div key={item._id} style={{ display: "flex", alignItems: "center", gap: 12 }}>
+  //         <div style={{ flex: 1 }}>
+  //           <div>{item.name}</div>
+  //           <div>${(item.price || 0).toFixed(2)}</div>
+  //         </div>
+  //         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+  //           {/* <button onClick={() => changeQty(item._id, -1)}>-</button> */}
+  //           <div>{item.qty}</div>
+  //           {/* <button onClick={() => changeQty(item._id, 1)}>+</button>
+  //           <button onClick={() => remove(item._id)} style={{ marginLeft: 8 }}>
+  //             Remove
+  //           </button> */}
+  //         </div>
+  //         {cartErrors[item._id] && <div style={{ color: '#b00020' }}>{cartErrors[item._id]}</div>}
+  //       </div>
+  //     ))}
+  //   </div>
+  // );
   return (
-    <div className="cart">
-      <h2>Cart ({totalQuantity})</h2>
-      {cart.length === 0 && <p>Your cart is empty.</p>}
-      {cart.map((item) => (
-        <div key={item._id} style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <div style={{ flex: 1 }}>
-            <div>{item.name}</div>
-            <div>${(item.price || 0).toFixed(2)}</div>
+  <div className="cart">
+    <h2 className="cart-title">Cart ({totalQuantity})</h2>
+
+    {cart.length === 0 && (
+      <p className="cart-empty">Your cart is empty.</p>
+    )}
+
+    {cart.map((item) => (
+      <div key={item._id} className="cart-item">
+        <div className="cart-info">
+          <div className="cart-name">{item.name}</div>
+          <div className="cart-price">
+            ${(item.price || 0).toFixed(2)}
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <button onClick={() => changeQty(item._id, -1)}>-</button>
-            <div>{item.qty}</div>
-            <button onClick={() => changeQty(item._id, 1)}>+</button>
-            <button onClick={() => remove(item._id)} style={{ marginLeft: 8 }}>
-              Remove
-            </button>
-          </div>
-          {cartErrors[item._id] && <div style={{ color: '#b00020' }}>{cartErrors[item._id]}</div>}
         </div>
-      ))}
-    </div>
-  );
+
+        <div className="cart-actions">
+          {/* <button onClick={() => changeQty(item._id, -1)}>-</button> */}
+          <span className="cart-qty">{item.qty}</span>
+          {/* <button onClick={() => changeQty(item._id, 1)}>+</button> */}
+          {/* <button
+            className="remove-btn"
+            onClick={() => remove(item._id)}
+          >
+            Remove
+          </button> */}
+        </div>
+
+        {cartErrors[item._id] && (
+          <div className="cart-error">
+            {cartErrors[item._id]}
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+);
+
 }
 

@@ -17,7 +17,8 @@ export const addToCart = createAsyncThunk<
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ productId, quantity })
   });
-
+  console.log(quantity,);
+  
   if (!res.ok) {
     throw new Error((await res.json()).message);
   }

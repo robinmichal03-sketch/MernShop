@@ -50,6 +50,12 @@ import mongoose from "mongoose";
 import Product from "../models/Product";
 
 const router = Router();
+// router.post("/", async (req, res) => {
+//   const { productId, quantity } = req.body;
+// console.log(req.body,"dfdfdfd");
+
+//   res.json({ productId, quantity });
+// });
 
 router.post("/add", async (req, res) => {
   const { productId, quantity } = req.body;
@@ -76,6 +82,7 @@ router.post("/add", async (req, res) => {
 
     res.json({
       productId,
+      quantity,
       updatedStock: product.stock
     });
   } catch (err) {
